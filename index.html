@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vision par ordinateur : Détection et Segmentation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="viewport">
+  <div id="deck-stage">
+
+    <!-- =====================================================================
+         SLIDE 01 — TITRE
+         ===================================================================== -->
+    <section class="slide active" data-title="Titre : Vision par ordinateur" data-speaker="Étudiant 1">
+      <div class="slide-topbar anim-up d1">
+        <span>UNIVERSITÉ · INTELLIGENCE ARTIFICIELLE &amp; VISION</span>
+        <span class="speaker-tag">ÉTUDIANT 1 · 01 / 16</span>
+      </div>
+
+      <div class="grid-asym-left">
+        <div>
+          <div class="kicker anim-left d1">DÉTECTION D'OBJETS &amp; SEGMENTATION D'IMAGES</div>
+          <h1 class="serif-title hero-h1 anim-left d2">Vision par ordinateur :<br>Détection et<br>Segmentation</h1>
+          <p class="lead-copy anim-left d3" style="margin-top: 22px;">
+            Comment une machine passe d'une matrice brute de pixels à la localisation précise et à la compréhension pixel par pixel d'une scène réelle.
+          </p>
+
+          <div class="anim-left d4 no-print" style="margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap; align-items:center;">
+            <span class="cite-note" style="margin-right:6px;">COUCHE VISUELLE :</span>
+            <button class="btn-chip active" data-hero-mode="all">Tout afficher</button>
+            <button class="btn-chip" data-hero-mode="det">Détection (Boîtes)</button>
+            <button class="btn-chip" data-hero-mode="seg">Segmentation (Masques)</button>
+          </div>
+
+          <div class="anim-left d5" style="margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 560px;">
+            <div class="panel" style="padding: 14px 18px;">
+              <div class="cite-note" style="color:var(--accent-amber);">PARTIE 1 · ÉTUDIANT 1</div>
+              <div style="font-size:16px;font-weight:600;margin-top:4px;">Pixels &amp; Détection (~8 min)</div>
+            </div>
+            <div class="panel" style="padding: 14px 18px;">
+              <div class="cite-note" style="color:var(--accent-emerald);">PARTIE 2 · ÉTUDIANT 2</div>
+              <div style="font-size:16px;font-weight:600;margin-top:4px;">Segmentation &amp; Métriques (~9 min)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s1-visual-wrap anim-scale d2">
+          <div class="arch-ring s1-ring"></div>
+          <div class="s1-photo-card media-frame" id="s1-hero-card">
+            <img src="../assets/street_scene.jpg" alt="Scène urbaine réelle avec détection et segmentation" />
+            <svg class="overlay-svg" viewBox="0 0 1376 768" preserveAspectRatio="xMidYMid slice">
+              <!-- High-precision masks -->
+              <polygon class="mask-poly" style="transition-delay:0.4s" fill="#38b28b" stroke="#d1fae5" stroke-width="2.5"
+                points="694,338 710,338 716,350 712,365 722,382 736,404 748,414 739,424 748,442 766,451 780,469 781,496 768,520 744,528 723,518 714,494 698,498 682,494 674,514 654,524 626,518 612,494 614,464 627,444 622,428 636,420 650,416 648,395 658,376 674,366 686,358"/>
+              <polygon class="mask-poly" style="transition-delay:0.55s" fill="#4ea8de" stroke="#e0f2fe" stroke-width="2.5"
+                points="834,368 924,368 944,382 962,404 978,422 979,452 970,472 944,482 924,484 916,476 848,476 838,484 806,482 796,464 796,428 810,404 824,378"/>
+              <polygon class="mask-poly" style="transition-delay:0.65s" fill="#e59838" stroke="#fef3c7" stroke-width="2.5"
+                points="398,323 414,323 422,333 422,346 434,352 452,364 463,384 464,418 456,432 462,464 460,481 446,486 438,484 452,518 469,548 479,564 465,578 452,580 450,562 434,532 416,496 404,526 397,556 393,574 376,568 382,540 389,502 392,472 378,474 378,442 382,404 390,366 396,350 394,335"/>
+              <!-- Animated bounding boxes -->
+              <rect class="bbox-rect" style="transition-delay:0.25s" x="208" y="340" width="104" height="232" fill="none" stroke="#e59838" stroke-width="3.5"/>
+              <rect class="bbox-rect" style="transition-delay:0.4s" x="374" y="320" width="110" height="266" fill="none" stroke="#e59838" stroke-width="3.5"/>
+              <rect class="bbox-rect" style="transition-delay:0.55s" x="608" y="336" width="178" height="198" fill="none" stroke="#38b28b" stroke-width="3.5"/>
+              <rect class="bbox-rect" style="transition-delay:0.7s" x="794" y="366" width="190" height="122" fill="none" stroke="#4ea8de" stroke-width="3.5"/>
+              <rect class="bbox-rect" style="transition-delay:0.85s" x="1002" y="374" width="166" height="124" fill="none" stroke="#4ea8de" stroke-width="3.5"/>
+              <g class="bbox-label" style="transition-delay:0.9s">
+                <rect x="374" y="290" width="136" height="30" fill="#e59838"/>
+                <text x="382" y="311" font-family="Inter,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#0d141f">Piéton 0.98</text>
+                <rect x="608" y="306" width="150" height="30" fill="#38b28b"/>
+                <text x="616" y="327" font-family="Inter,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#0d141f">Cycliste 0.92</text>
+                <rect x="794" y="336" width="144" height="30" fill="#4ea8de"/>
+                <text x="802" y="357" font-family="Inter,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#0d141f">Voiture 0.97</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Vision par ordinateur : Détection et Segmentation</span>
+        <span>Navigation : → Suivant · Cliquer sur les cartes pour + Détails · N Notes · G Grille</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 02 — INTRODUCTION À LA VISION PAR ORDINATEUR
+         ===================================================================== -->
+    <section class="slide" data-title="Introduction à la vision par ordinateur" data-speaker="Étudiant 1">
+      <div class="slide-topbar anim-up d1">
+        <span>01 · FONDAMENTAUX</span>
+        <span class="speaker-tag">ÉTUDIANT 1 · 02 / 16</span>
+      </div>
+
+      <div class="grid-asym-left">
+        <div>
+          <div class="kicker anim-left d1">PROBLÉMATIQUE INITIALE</div>
+          <h2 class="serif-title slide-h2 anim-left d2">« Comment un ordinateur peut-il comprendre ce qu'il voit ? »</h2>
+          <p class="lead-copy anim-left d3" style="margin-top: 20px;">
+            La <strong>vision par ordinateur</strong> est la branche de l'intelligence artificielle qui transforme des signaux visuels bruts en représentations sémantiques exploitables.
+          </p>
+
+          <div class="anim-left d4" style="margin-top: 26px; display: flex; flex-direction: column; gap: 14px;">
+            <div class="panel clickable" data-detail="s2-sensor" style="padding: 16px 22px;">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <span class="pill" style="color:var(--accent-cyan);">01 · Capteur optique</span>
+                <span class="body-copy">Conversion de la lumière en matrices numériques [0–255].</span>
+              </div>
+            </div>
+            <div class="panel clickable" data-detail="s2-features" style="padding: 16px 22px;">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <span class="pill" style="color:var(--accent-amber);">02 · Caractéristiques</span>
+                <span class="body-copy">Extraction hiérarchique : bords → textures → parties d'objets.</span>
+              </div>
+            </div>
+            <div class="panel clickable" data-detail="s2-ai" style="padding: 16px 22px;">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <span class="pill" style="color:var(--accent-emerald);">03 · Décision IA</span>
+                <span class="body-copy">Association à des classes, boîtes ou masques pour agir.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s2-stage anim-scale d2">
+          <div class="arch-ring s2-ring"></div>
+          <img class="s2-lens" src="../assets/camera_lens_cutout.png" alt="Objectif optique de vision par ordinateur" />
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>De l'acquisition optique à la compréhension sémantique (cliquez sur une étape pour approfondir)</span>
+        <span>02 / 16</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 03 — COMMENT UN ORDINATEUR VOIT-IL UNE IMAGE ?
+         ===================================================================== -->
+    <section class="slide" data-title="Comment un ordinateur voit-il une image ?" data-speaker="Étudiant 1">
+      <div class="slide-topbar anim-up d1">
+        <span>02 · REPRÉSENTATION NUMÉRIQUE</span>
+        <span class="speaker-tag">ÉTUDIANT 1 · 03 / 16</span>
+      </div>
+
+      <div class="grid-asym-left" style="gap: 40px;">
+        <div>
+          <div class="kicker anim-left d1">DE LA SCÈNE AU TENSEUR</div>
+          <h2 class="serif-title slide-h2 anim-left d2">Une image est une<br>matrice de nombres</h2>
+          <p class="body-copy anim-left d3" style="margin-top: 14px; max-width: 48ch;">
+            L'ordinateur manipule une grille de <strong>pixels</strong>. En couleur RVB (RGB), chaque pixel combine 3 entiers 8 bits de <strong>0 à 255</strong>.
+          </p>
+
+          <div class="media-frame anim-left d4" style="margin-top: 18px; width: 100%; max-width: 650px;">
+            <img src="../assets/street_scene.jpg" alt="Image source 1376x768" />
+            <svg class="overlay-svg" viewBox="0 0 1376 768">
+              <rect x="1196" y="76" width="58" height="58" fill="none" stroke="#e05a6d" stroke-width="5"/>
+              <line x1="1254" y1="76" x2="1376" y2="20" stroke="#e05a6d" stroke-width="3" stroke-dasharray="8 6"/>
+              <line x1="1254" y1="134" x2="1376" y2="190" stroke="#e05a6d" stroke-width="3" stroke-dasharray="8 6"/>
+            </svg>
+          </div>
+
+          <div class="anim-left d5" style="margin-top: 16px; display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+            <div class="panel" style="padding: 12px 16px;">
+              <div class="cite-note">RÉSOLUTION SOURCE</div>
+              <div style="font-family:var(--font-serif);font-size:26px;">1376 × 768 × 3</div>
+              <div class="cite-note">= 3 170 304 valeurs scalaires</div>
+            </div>
+            <div class="panel" style="padding: 12px 16px;">
+              <div class="cite-note">TENSEUR RVB (8 BITS)</div>
+              <div style="display:flex;gap:10px;margin-top:6px;font-family:var(--font-mono);font-size:15px;">
+                <span style="color:var(--accent-coral);">R [0–255]</span>
+                <span style="color:var(--accent-emerald);">G [0–255]</span>
+                <span style="color:var(--accent-cyan);">B [0–255]</span>
+              </div>
+              <div class="cite-note" style="margin-top:4px;">3 matrices superposées</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="anim-right d3">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px;gap:10px;">
+            <div>
+              <div class="cite-note">EXTRAIT RÉEL 8×8 PIXELS · FEU TRICOLORE</div>
+              <div style="font-family:var(--font-serif);font-size:25px;">Matrice [R, G, B] interactive</div>
+            </div>
+            <div id="pixel-inspector" class="panel" style="padding: 8px 12px;"></div>
+          </div>
+
+          <div class="no-print" style="display:flex;gap:8px;margin-bottom:10px;">
+            <button class="btn-chip active" data-channel="rgb">RVB complet</button>
+            <button class="btn-chip" data-channel="r">Canal R</button>
+            <button class="btn-chip" data-channel="g">Canal G</button>
+            <button class="btn-chip" data-channel="b">Canal B</button>
+          </div>
+
+          <div id="pixel-matrix-grid" class="pixel-matrix"></div>
+          <p class="cite-note" style="margin-top: 8px;">
+            Cliquez sur un pixel pour inspecter ses valeurs exactes ou isolez chaque canal R, G, B.
+          </p>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Représentation matricielle RVB · Pixel = triplet d'intensités</span>
+        <span>03 / 16</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 04 — CLASSIFICATION VS DÉTECTION VS SEGMENTATION (COMPACT & DENSE)
+         ===================================================================== -->
+    <section class="slide" data-title="Classification vs Détection vs Segmentation" data-speaker="Étudiant 1">
+      <div class="slide-topbar anim-up d1">
+        <span>03 · HIÉRARCHIE DES TÂCHES</span>
+        <span class="speaker-tag">ÉTUDIANT 1 · 04 / 16</span>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px;">
+        <div>
+          <div class="kicker anim-left d1">NIVEAUX DE GRANULARITÉ</div>
+          <h2 class="serif-title slide-h2 anim-left d1" style="font-size:46px;">Trois niveaux de compréhension d'une même scène</h2>
+        </div>
+        <span class="cite-note anim-right d1">Cliquez sur une carte pour inspecter le formalisme</span>
+      </div>
+
+      <div class="grid-3">
+        <!-- 1. Classification -->
+        <div class="panel clickable anim-up d2" data-detail="s4-cls">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-right:76px;">
+            <span class="pill" style="color:var(--accent-cyan);">01 · Classification</span>
+            <span class="cite-note">« QUOI ? »</span>
+          </div>
+          <div class="media-frame">
+            <img src="../assets/street_scene.jpg" alt="Classification globale" />
+            <div style="position:absolute;left:12px;right:12px;bottom:12px;background:rgba(15,23,36,0.92);border:1px solid var(--accent-cyan);border-radius:8px;padding:8px 12px;display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:14px;color:#f4f1ea;">
+              <span>Classe : <strong>Scène urbaine</strong></span>
+              <span style="color:#4ea8de;">0.97</span>
+            </div>
+          </div>
+          <p class="body-copy" style="margin-top:14px;font-size:15.5px;">
+            Attribue <strong>une seule étiquette globale</strong> à toute l'image. Ne compte pas et ne localise pas les objets.
+          </p>
+          <div class="spec-list">
+            <div class="spec-row"><span>Sortie</span><span>1 étiquette ∈ {1..C}</span></div>
+            <div class="spec-row"><span>Annotation</span><span>~1 s / image</span></div>
+            <div class="spec-row"><span>Modèles clés</span><span>ResNet, ViT (2021)</span></div>
+          </div>
+        </div>
+
+        <!-- 2. Détection -->
+        <div class="panel clickable anim-up d3" data-detail="s4-det">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-right:76px;">
+            <span class="pill" style="color:var(--accent-amber);">02 · Détection</span>
+            <span class="cite-note">« QUOI + OÙ ? »</span>
+          </div>
+          <div class="media-frame">
+            <img src="../assets/street_detection.png" alt="Détection par boîtes englobantes" />
+          </div>
+          <p class="body-copy" style="margin-top:14px;font-size:15.5px;">
+            Localise chaque objet via une <strong>boîte englobante</strong> rectangulaire + classe + score de confiance.
+          </p>
+          <div class="spec-list">
+            <div class="spec-row"><span>Sortie</span><span>k × (x, y, w, h, c, p)</span></div>
+            <div class="spec-row"><span>Annotation</span><span>~1 min / scène</span></div>
+            <div class="spec-row"><span>Modèles clés</span><span>Faster R-CNN, YOLO, DETR</span></div>
+          </div>
+        </div>
+
+        <!-- 3. Segmentation -->
+        <div class="panel clickable anim-up d4" data-detail="s4-seg">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-right:76px;">
+            <span class="pill" style="color:var(--accent-emerald);">03 · Segmentation</span>
+            <span class="cite-note">« QUELS PIXELS ? »</span>
+          </div>
+          <div class="media-frame">
+            <img src="../assets/street_panoptic.png" alt="Segmentation pixel par pixel" />
+          </div>
+          <p class="body-copy" style="margin-top:14px;font-size:15.5px;">
+            Étiquette <strong>chaque pixel individuellement</strong> pour tracer la géométrie exacte et les surfaces continues.
+          </p>
+          <div class="spec-list">
+            <div class="spec-row"><span>Sortie</span><span>Matrice H × W masques</span></div>
+            <div class="spec-row"><span>Annotation</span><span>~20 min / scène</span></div>
+            <div class="spec-row"><span>Modèles clés</span><span>U-Net, Mask R-CNN, SAM 2</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel anim-up d5" style="padding: 12px 22px; display:flex; justify-content:space-between; align-items:center;">
+        <span class="cite-note" style="color:var(--accent-cyan);">SYNTHÈSE</span>
+        <span class="body-copy" style="font-size:15.5px;">Plus la granularité spatiale augmente (Image → Boîte → Pixel), plus le coût de calcul et d'annotation croît.</span>
+      </div>
+
+      <div class="slide-footer">
+        <span>Complexité algorithmique et richesse spatiale croissantes →</span>
+        <span>04 / 16</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 05 — QU'EST-CE QUE LA DÉTECTION D'OBJETS ?
+         ===================================================================== -->
+    <section class="slide" data-title="Qu'est-ce que la détection d'objets ?" data-speaker="Étudiant 1">
+      <svg class="horizon-waves" viewBox="0 0 1920 100" preserveAspectRatio="none">
+        <path d="M0,68 C320,25 620,88 980,55 C1340,22 1650,76 1920,44 L1920,100 L0,100 Z" fill="#1b2738"/>
+        <path d="M0,84 C400,52 760,96 1180,70 C1500,48 1750,82 1920,68 L1920,100 L0,100 Z" fill="#233349"/>
+      </svg>
+
+      <div class="slide-topbar anim-up d1">
+        <span>04 · DÉTECTION D'OBJETS</span>
+        <span class="speaker-tag">ÉTUDIANT 1 · 05 / 16</span>
+      </div>
+
+      <div class="grid-asym-right">
+        <div class="media-frame anim-scale d2">
+          <img src="../assets/street_scene.jpg" alt="Détection progressive sur scène de rue" />
+          <svg class="overlay-svg" viewBox="0 0 1376 768">
+            <rect class="bbox-rect" style="transition-delay:0.2s" x="208" y="340" width="104" height="232" fill="none" stroke="#e59838" stroke-width="5"/>
+            <rect class="bbox-rect" style="transition-delay:0.35s" x="374" y="320" width="110" height="266" fill="none" stroke="#e59838" stroke-width="5"/>
+            <rect class="bbox-rect" style="transition-delay:0.5s" x="608" y="336" width="178" height="198" fill="none" stroke="#9b87f5" stroke-width="5"/>
+            <rect class="bbox-rect" style="transition-delay:0.65s" x="794" y="366" width="190" height="122" fill="none" stroke="#4ea8de" stroke-width="5"/>
+            <rect class="bbox-rect" style="transition-delay:0.8s" x="1002" y="374" width="166" height="124" fill="none" stroke="#4ea8de" stroke-width="5"/>
+            <rect class="bbox-rect" style="transition-delay:0.95s" x="1150" y="72" width="105" height="152" fill="none" stroke="#e05a6d" stroke-width="5"/>
+
+            <g class="bbox-label" style="transition-delay:1.0s">
+              <rect x="208" y="308" width="128" height="32" fill="#e59838"/>
+              <text x="216" y="330" font-family="Inter,Segoe UI,sans-serif" font-size="20" font-weight="700" fill="#0d141f">Piéton 0.96</text>
+              <rect x="374" y="288" width="128" height="32" fill="#e59838"/>
+              <text x="382" y="310" font-family="Inter,Segoe UI,sans-serif" font-size="20" font-weight="700" fill="#0d141f">Piéton 0.98</text>
+              <rect x="608" y="304" width="146" height="32" fill="#9b87f5"/>
+              <text x="616" y="326" font-family="Inter,Segoe UI,sans-serif" font-size="20" font-weight="700" fill="#0d141f">Cycliste 0.92</text>
+              <rect x="794" y="334" width="140" height="32" fill="#4ea8de"/>
+              <text x="802" y="356" font-family="Inter,Segoe UI,sans-serif" font-size="20" font-weight="700" fill="#0d141f">Voiture 0.97</text>
+              <rect x="1002" y="342" width="140" height="32" fill="#4ea8de"/>
+              <text x="1010" y="364" font-family="Inter,Segoe UI,sans-serif" font-size="20" font-weight="700" fill="#0d141f">Voiture 0.94</text>
+              <rect x="1146" y="40" width="108" height="32" fill="#e05a6d"/>
+              <text x="1154" y="62" font-family="Inter,Segoe UI,sans-serif" font-size="20" font-weight="700" fill="#0d141f">Feu 0.91</text>
+            </g>
+          </svg>
+        </div>
+
+        <div>
+          <div class="kicker anim-right d1">ANATOMIE D'UNE PRÉDICTION</div>
+          <h2 class="serif-title slide-h2 anim-right d2">Qu'est-ce que la<br>détection d'objets ?</h2>
+          <p class="body-copy anim-right d3" style="margin-top: 12px;">
+            Chaque détection associe géométrie rectangulaire, sémantique et probabilité (cliquez sur chaque carte) :
+          </p>
+
+          <div class="anim-right d4" style="margin-top: 20px; display:flex; flex-direction:column; gap:14px;">
+            <div class="panel clickable" data-detail="s5-box" style="padding: 16px 20px;">
+              <div style="font-family:var(--font-serif);font-size:21px;color:var(--accent-cyan);">1. Boîte englobante (Bounding Box)</div>
+              <div class="body-copy" style="font-size:15.5px;margin-top:4px;">Coordonnées <code>(x, y, w, h)</code> délimitant l'objet dans l'image.</div>
+            </div>
+            <div class="panel clickable" data-detail="s5-cls" style="padding: 16px 20px;">
+              <div style="font-family:var(--font-serif);font-size:21px;color:var(--accent-amber);">2. Étiquette de classe (Class Label)</div>
+              <div class="body-copy" style="font-size:15.5px;margin-top:4px;">Catégorie prédite : <em>Piéton, Cycliste, Voiture, Feu</em>.</div>
+            </div>
+            <div class="panel clickable" data-detail="s5-conf" style="padding: 16px 20px;">
+              <div style="font-family:var(--font-serif);font-size:21px;color:var(--accent-emerald);">3. Score de confiance</div>
+              <div class="body-copy" style="font-size:15.5px;margin-top:4px;">Probabilité <code>p ∈ [0, 1]</code> mesurant la certitude (ex. <code>0.98</code>).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Localisation + Classification simultanées sur objets multiples</span>
+        <span>05 / 16</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 06 — PIPELINE DE DÉTECTION ET NMS
+         ===================================================================== -->
+    <section class="slide" data-title="Pipeline de détection et NMS" data-speaker="Étudiant 1">
+      <div class="slide-topbar anim-up d1">
+        <span>05 · MÉCANISME INTERNE</span>
+        <span class="speaker-tag">ÉTUDIANT 1 · 06 / 16</span>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+        <div>
+          <div class="kicker anim-left d1">CHAÎNE DE TRAITEMENT (CLIQUEZ CHAQUE ÉTAPE)</div>
+          <h2 class="serif-title slide-h2 anim-left d2">Comment fonctionne un détecteur ?</h2>
+        </div>
+      </div>
+
+      <div class="pipeline-row anim-up d3" style="margin: 18px 0;">
+        <div class="pipe-node clickable no-badge" data-detail="s6-p1">
+          <div class="pipe-num">ÉTAPE 01</div>
+          <div class="slide-h3" style="font-size:21px;">Image d'entrée</div>
+          <p class="body-copy" style="font-size:14.5px;margin-top:6px;">Tenseur RVB normalisé <code>H × W × 3</code></p>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-node clickable no-badge" data-detail="s6-p2">
+          <div class="pipe-num">ÉTAPE 02</div>
+          <div class="slide-h3" style="font-size:21px;">Extraction CNN</div>
+          <p class="body-copy" style="font-size:14.5px;margin-top:6px;"><em>Backbone</em> et cartes de caractéristiques</p>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-node clickable no-badge" data-detail="s6-p3">
+          <div class="pipe-num">ÉTAPE 03</div>
+          <div class="slide-h3" style="font-size:21px;">Localisation</div>
+          <p class="body-copy" style="font-size:14.5px;margin-top:6px;">Régression des boîtes <code>(x, y, w, h)</code></p>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-node clickable no-badge" data-detail="s6-p4">
+          <div class="pipe-num">ÉTAPE 04</div>
+          <div class="slide-h3" style="font-size:21px;">Classification</div>
+          <p class="body-copy" style="font-size:14.5px;margin-top:6px;">Probabilités de classe + score d'objet</p>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-node clickable no-badge" data-detail="s6-p5" style="border-color: var(--accent-emerald);">
+          <div class="pipe-num" style="color:var(--accent-emerald);">ÉTAPE 05</div>
+          <div class="slide-h3" style="font-size:21px;">NMS &amp; Résultat</div>
+          <p class="body-copy" style="font-size:14.5px;margin-top:6px;">Filtrage des boîtes redondantes</p>
+        </div>
+      </div>
+
+      <div class="panel anim-up d4" style="display:grid; grid-template-columns: 1fr 1.18fr; gap: 34px; align-items:center;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="kicker" style="color:var(--accent-emerald);margin:0;">SUPPRESSION NON-MAXIMALE (NMS)</span>
+            <div class="no-print" style="display:flex;gap:6px;">
+              <button class="btn-chip active" data-nms-mode="before">Avant NMS</button>
+              <button class="btn-chip" data-nms-mode="after">Simuler NMS</button>
+            </div>
+          </div>
+          <h3 class="slide-h3">Éliminer les détections en double</h3>
+          <p class="body-copy" style="margin-top:10px;">
+            Un détecteur génère plusieurs rectangles voisins sur un même objet. La <strong>NMS</strong> nettoie ces doublons :
+          </p>
+          <ul style="margin-top:10px; padding-left:20px; color:var(--text-silver); font-size:15.5px; line-height:1.58;">
+            <li>Trier les boîtes par <strong>score décroissant</strong> et conserver la meilleure (<code>0.97</code>).</li>
+            <li>Calculer l'<strong>IoU</strong> entre cette boîte et toutes les autres de même classe.</li>
+            <li>Supprimer toute boîte redondante dont <code>IoU &gt; 0.50</code>.</li>
+          </ul>
+          <div id="nms-status-label" class="cite-note" style="margin-top:12px;color:var(--accent-cyan);">3 propositions chevauchantes sur la même voiture</div>
+        </div>
+
+        <div style="background:var(--bg-surface-alt); border:1px solid var(--border-subtle); border-radius:10px; padding:16px;">
+          <svg viewBox="0 0 740 220" width="100%" height="auto">
+            <text x="155" y="22" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono,monospace" font-size="14">PROPOSITIONS BRUTES</text>
+            <rect x="40" y="38" width="230" height="150" rx="8" fill="#141d2b" stroke="#2d3e56"/>
+            <path d="M85,146 L95,108 L130,92 L195,92 L225,110 L235,146 Z" fill="#283548" stroke="#64748b" stroke-width="2"/>
+            <circle cx="115" cy="148" r="14" fill="#141d2b" stroke="#94a3b8" stroke-width="2.5"/>
+            <circle cx="205" cy="148" r="14" fill="#141d2b" stroke="#94a3b8" stroke-width="2.5"/>
+
+            <g id="nms-before-group" style="transition: opacity 0.45s ease;">
+              <rect x="64" y="70" width="176" height="96" fill="none" stroke="#e05a6d" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <text x="66" y="64" fill="#e05a6d" font-family="JetBrains Mono,monospace" font-size="13">0.74</text>
+              <rect x="80" y="82" width="174" height="92" fill="none" stroke="#e59838" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <text x="220" y="76" fill="#e59838" font-family="JetBrains Mono,monospace" font-size="13">0.86</text>
+            </g>
+            <rect x="72" y="76" width="176" height="94" fill="none" stroke="#38b28b" stroke-width="3.5"/>
+            <text x="128" y="69" fill="#38b28b" font-family="JetBrains Mono,monospace" font-size="13.5" font-weight="700">0.97 (MAX)</text>
+
+            <path d="M310,114 L410,114" stroke="#38b28b" stroke-width="2.5" marker-end="url(#arrow-em)"/>
+            <text x="360" y="100" text-anchor="middle" fill="#38b28b" font-family="JetBrains Mono,monospace" font-size="14" font-weight="700">NMS</text>
+            <text x="360" y="136" text-anchor="middle" fill="#8b9bb0" font-family="JetBrains Mono,monospace" font-size="12">IoU &gt; 0.5</text>
+
+            <text x="575" y="22" text-anchor="middle" fill="#38b28b" font-family="JetBrains Mono,monospace" font-size="14">APRÈS NMS (1 BOÎTE PROPRE)</text>
+            <rect x="460" y="38" width="230" height="150" rx="8" fill="#141d2b" stroke="#38b28b"/>
+            <path d="M505,146 L515,108 L550,92 L615,92 L645,110 L655,146 Z" fill="#283548" stroke="#64748b" stroke-width="2"/>
+            <circle cx="535" cy="148" r="14" fill="#141d2b" stroke="#94a3b8" stroke-width="2.5"/>
+            <circle cx="625" cy="148" r="14" fill="#141d2b" stroke="#94a3b8" stroke-width="2.5"/>
+            <rect x="492" y="76" width="176" height="94" fill="none" stroke="#38b28b" stroke-width="3.5"/>
+            <rect x="492" y="54" width="112" height="22" fill="#38b28b"/>
+            <text x="498" y="70" fill="#0d141f" font-family="Inter,sans-serif" font-size="13" font-weight="700">Voiture 0.97</text>
+
+            <defs>
+              <marker id="arrow-em" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L9,3 z" fill="#38b28b"/>
+              </marker>
+            </defs>
+          </svg>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>R-CNN (2014) → Fast R-CNN (2015) → Faster R-CNN (2015) / YOLO (2016)</span>
+        <span>06 / 16</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 07 — YOLO VS FASTER R-CNN (INLINE VECTOR PGFPLOTS SVG CHARTS!)
+         ===================================================================== -->
+    <section class="slide" data-title="YOLO vs Faster R-CNN" data-speaker="Étudiant 1">
+      <div class="slide-topbar anim-up d1">
+        <span>06 · COMPARAISON ARCHITECTURALE</span>
+        <span class="speaker-tag">ÉTUDIANT 1 · 07 / 16</span>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px;">
+        <div>
+          <div class="kicker anim-left d1">ONE-STAGE VS TWO-STAGE</div>
+          <h2 class="serif-title slide-h2 anim-left d2" style="font-size:46px;">YOLO vs Faster R-CNN</h2>
+        </div>
+        <button class="btn-chip clickable no-badge anim-right d2" data-detail="s7-evo">Évolutions : SSD (2016) &amp; DETR (2020) +</button>
+      </div>
+
+      <div class="grid-2" style="gap: 22px; flex: 0 0 auto; margin-bottom: 14px;">
+        <div class="panel clickable anim-left d2" data-detail="s7-yolo" style="padding: 16px 22px; border-color: var(--accent-emerald);">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-right:76px;">
+            <span class="slide-h3" style="color:var(--accent-emerald);font-size:23px;">YOLO — 1 étape (Redmon et al., 2016)</span>
+          </div>
+          <div class="formula-box" style="margin:8px 0;font-size:13.5px;">Image → Grille CNN (S×S) → Boîtes + Classes en 1 passe</div>
+          <p class="body-copy" style="font-size:14.5px;">
+            <strong>+ Temps réel</strong> (45 FPS / Fast YOLO 155 FPS sur VOC 2007). <strong>− Limite :</strong> petits objets très proches (v1).
+          </p>
+        </div>
+
+        <div class="panel clickable anim-right d2" data-detail="s7-frcnn" style="padding: 16px 22px; border-color: var(--accent-amber);">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-right:76px;">
+            <span class="slide-h3" style="color:var(--accent-amber);font-size:23px;">Faster R-CNN — 2 étapes (Ren et al., 2015)</span>
+          </div>
+          <div class="formula-box" style="margin:8px 0;font-size:13.5px;">Image → CNN → RPN (10 ms) → RoI Pool → Classe + Boîte</div>
+          <p class="body-copy" style="font-size:14.5px;">
+            <strong>+ Précision</strong> (73,2 % mAP VOC 2007 ; 59,1 % AP₅₀ COCO). <strong>− Limite :</strong> ~5–7 FPS (VGG-16).
+          </p>
+        </div>
+      </div>
+
+      <!-- Authentic Vector IEEE / PGFPlots SVG Dual Chart -->
+      <div class="panel anim-up d4" style="padding: 16px 22px; flex:1; display:flex; flex-direction:column; justify-content:center;">
+        <svg viewBox="0 0 1560 400" width="100%" height="auto" style="overflow:visible;">
+          <!-- PANEL A: PASCAL VOC 2007 -->
+          <text x="365" y="22" text-anchor="middle" fill="var(--text-ivory)" font-family="Georgia,serif" font-size="18" font-weight="700">(a) PASCAL VOC 2007 — Précision (mAP) vs Vitesse (FPS)</text>
+          <text x="365" y="42" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono,monospace" font-size="12">Redmon et al. (CVPR 2016) · Ren et al. (NIPS 2015)</text>
+          <!-- Grid & Axes A -->
+          <g stroke="var(--border-subtle)" stroke-dasharray="3 4" stroke-width="1">
+            <line x1="90" y1="70" x2="660" y2="70"/><line x1="90" y1="130" x2="660" y2="130"/>
+            <line x1="90" y1="190" x2="660" y2="190"/><line x1="90" y1="250" x2="660" y2="250"/>
+            <line x1="90" y1="310" x2="660" y2="310"/>
+            <line x1="225" y1="65" x2="225" y2="340"/><line x1="360" y1="65" x2="360" y2="340"/>
+            <line x1="495" y1="65" x2="495" y2="340"/><line x1="630" y1="65" x2="630" y2="340"/>
+          </g>
+          <polyline points="90,65 90,340 675,340" fill="none" stroke="var(--border-strong)" stroke-width="1.8"/>
+          <!-- Y ticks A (45..80 mapped to 340..70) -->
+          <text x="80" y="75" text-anchor="end" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="12">80%</text>
+          <text x="80" y="152" text-anchor="end" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="12">70%</text>
+          <text x="80" y="230" text-anchor="end" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="12">60%</text>
+          <text x="80" y="306" text-anchor="end" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="12">50%</text>
+          <!-- X ticks A (0..160 -> 90..630) -->
+          <text x="90" y="360" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="12">0</text>
+          <text x="225" y="360" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="12">40</text>
+          <text x="360" y="360" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="12">80</text>
+          <text x="495" y="360" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="12">120</text>
+          <text x="630" y="360" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="12">160 FPS</text>
+          <text x="380" y="386" text-anchor="middle" fill="var(--text-silver)" font-family="Inter,sans-serif" font-size="13">Vitesse d'inférence sur GPU (FPS — plus à droite = plus rapide)</text>
+          <!-- Pareto dotted curve -->
+          <polyline points="114,122 242,198 613,281" fill="none" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <!-- Faster R-CNN (7, 73.2) -->
+          <polygon points="114,111 124,122 114,133 104,122" fill="#e59838" stroke="#f4f1ea" stroke-width="1.5"/>
+          <text x="132" y="116" fill="#e59838" font-family="Inter,sans-serif" font-size="14" font-weight="700">Faster R-CNN (VGG-16)</text>
+          <text x="132" y="134" fill="var(--text-silver)" font-family="JetBrains Mono" font-size="12.5">73,2 % mAP · ~7 FPS</text>
+          <!-- YOLO v1 (45, 63.4) -->
+          <rect x="234" y="190" width="16" height="16" fill="#38b28b" stroke="#f4f1ea" stroke-width="1.5"/>
+          <text x="260" y="194" fill="#38b28b" font-family="Inter,sans-serif" font-size="14" font-weight="700">YOLO (v1)</text>
+          <text x="260" y="212" fill="var(--text-silver)" font-family="JetBrains Mono" font-size="12.5">63,4 % mAP · 45 FPS</text>
+          <!-- Fast YOLO (155, 52.7) -->
+          <polygon points="613,269 623,289 603,289" fill="#4ea8de" stroke="#f4f1ea" stroke-width="1.5"/>
+          <text x="596" y="274" text-anchor="end" fill="#4ea8de" font-family="Inter,sans-serif" font-size="14" font-weight="700">Fast YOLO</text>
+          <text x="596" y="292" text-anchor="end" fill="var(--text-silver)" font-family="JetBrains Mono" font-size="12.5">52,7 % mAP · 155 FPS</text>
+
+          <!-- PANEL B: MS COCO TITAN X -->
+          <text x="1175" y="22" text-anchor="middle" fill="var(--text-ivory)" font-family="Georgia,serif" font-size="18" font-weight="700">(b) MS COCO — AP₅₀ vs Latence (ms, GPU Titan X)</text>
+          <text x="1175" y="42" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono,monospace" font-size="12">Redmon &amp; Farhadi (arXiv:1804.02767, 2018)</text>
+          <g stroke="var(--border-subtle)" stroke-dasharray="3 4" stroke-width="1">
+            <line x1="880" y1="80" x2="1490" y2="80"/><line x1="880" y1="145" x2="1490" y2="145"/>
+            <line x1="880" y1="210" x2="1490" y2="210"/><line x1="880" y1="275" x2="1490" y2="275"/>
+            <line x1="1015" y1="65" x2="1015" y2="340"/><line x1="1150" y1="65" x2="1150" y2="340"/>
+            <line x1="1285" y1="65" x2="1285" y2="340"/><line x1="1420" y1="65" x2="1420" y2="340"/>
+          </g>
+          <polyline points="880,65 880,340 1500,340" fill="none" stroke="var(--border-strong)" stroke-width="1.8"/>
+          <!-- Y ticks B (48..62 -> 340..70) -->
+          <text x="870" y="114" text-anchor="end" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="12">60%</text>
+          <text x="870" y="191" text-anchor="end" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="12">56%</text>
+          <text x="870" y="268" text-anchor="end" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="12">52%</text>
+          <text x="870" y="340" text-anchor="end" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="12">48%</text>
+          <!-- X ticks B (0..225ms -> 880..1487) -->
+          <text x="880" y="360" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="12">0</text>
+          <text x="1015" y="360" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="12">50 ms</text>
+          <text x="1150" y="360" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="12">100 ms</text>
+          <text x="1285" y="360" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="12">150 ms</text>
+          <text x="1420" y="360" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="12">200 ms</text>
+          <text x="1190" y="386" text-anchor="middle" fill="var(--text-silver)" font-family="Inter,sans-serif" font-size="13">Latence d'inférence (ms — plus à gauche = plus rapide)</text>
+          <!-- Faster R-CNN FPN ref line (59.1%) -->
+          <line x1="880" y1="126" x2="1490" y2="126" stroke="#e59838" stroke-width="2" stroke-dasharray="7 5"/>
+          <text x="1486" y="116" text-anchor="end" fill="#e59838" font-family="JetBrains Mono" font-size="12" font-weight="700">Faster R-CNN w/ FPN : AP₅₀ 59,1 % (réf. Table 3)</text>
+          <!-- YOLOv3-320 (22ms, 51.5%) -->
+          <circle cx="939" cy="272" r="8.5" fill="#4ea8de" stroke="#f4f1ea" stroke-width="1.5"/>
+          <text x="955" y="268" fill="#4ea8de" font-family="Inter,sans-serif" font-size="13.5" font-weight="700">YOLOv3-320</text>
+          <text x="955" y="286" fill="var(--text-silver)" font-family="JetBrains Mono" font-size="12">AP₅₀ 51,5 % · 22 ms</text>
+          <!-- YOLOv3-608 (51ms, 57.9%) -->
+          <rect x="1010" y="141" width="16" height="16" fill="#38b28b" stroke="#f4f1ea" stroke-width="1.5"/>
+          <text x="1034" y="160" fill="#38b28b" font-family="Inter,sans-serif" font-size="13.5" font-weight="700">YOLOv3-608</text>
+          <text x="1034" y="178" fill="var(--text-silver)" font-family="JetBrains Mono" font-size="12">AP₅₀ 57,9 % · 51 ms (~3,8× plus rapide)</text>
+          <!-- RetinaNet-101-800 (198ms, 57.5%) -->
+          <polygon points="1415,146 1425,166 1405,166" fill="#9b87f5" stroke="#f4f1ea" stroke-width="1.5"/>
+          <text x="1396" y="162" text-anchor="end" fill="#9b87f5" font-family="Inter,sans-serif" font-size="13.5" font-weight="700">RetinaNet-101-800</text>
+          <text x="1396" y="180" text-anchor="end" fill="var(--text-silver)" font-family="JetBrains Mono" font-size="12">AP₅₀ 57,5 % · 198 ms</text>
+        </svg>
+      </div>
+
+      <div class="slide-footer">
+        <span>Comparaison stricte à matériel et jeu de données identiques (VOC 2007 &amp; MS COCO Titan X)</span>
+        <span>07 / 16</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 08 — DÉTECTION RÉELLE & PASSATION
+         ===================================================================== -->
+    <section class="slide" data-title="Détection réelle & transition" data-speaker="Étudiant 1 → 2">
+      <div class="slide-topbar anim-up d1">
+        <span>07 · APPLICATIONS &amp; LIMITE DES BOÎTES</span>
+        <span class="speaker-tag">ÉTUDIANT 1 · PASSATION · 08 / 16</span>
+      </div>
+
+      <div class="grid-asym-right">
+        <div class="media-frame anim-scale d2">
+          <img src="../assets/street_scene.jpg" alt="Limite des bounding boxes sur le cycliste" />
+          <svg class="overlay-svg" viewBox="0 0 1376 768">
+            <rect x="608" y="336" width="178" height="198" fill="rgba(224,90,109,0.22)" stroke="#e05a6d" stroke-width="5"/>
+            <polygon fill="rgba(56,178,139,0.52)" stroke="#38b28b" stroke-width="3"
+              points="694,338 710,338 716,350 712,365 722,382 736,404 748,414 739,424 748,442 766,451 780,469 781,496 768,520 744,528 723,518 714,494 698,498 682,494 674,514 654,524 626,518 612,494 614,464 627,444 622,428 636,420 650,416 648,395 658,376 674,366 686,358"/>
+            <rect x="570" y="294" width="256" height="34" rx="4" fill="#141d2b" stroke="#e05a6d" stroke-width="2"/>
+            <text x="582" y="317" fill="#e05a6d" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700">Fond inclus dans la boîte</text>
+            <rect x="208" y="340" width="104" height="232" fill="none" stroke="#e59838" stroke-width="4"/>
+            <rect x="374" y="320" width="110" height="266" fill="none" stroke="#e59838" stroke-width="4"/>
+          </svg>
+        </div>
+
+        <div>
+          <div class="kicker anim-right d1">DU TERRAIN À LA LIMITE GÉOMÉTRIQUE</div>
+          <h2 class="serif-title slide-h2 anim-right d2">Détection en conditions réelles</h2>
+
+          <div class="anim-right d3" style="margin-top: 20px; display:flex; flex-direction:column; gap:12px;">
+            <div class="panel" style="padding:14px 20px;">
+              <strong style="color:var(--accent-cyan);">Détection de piétons &amp; ADAS :</strong>
+              <span class="body-copy" style="font-size:15.5px;"> freinage d'urgence automatique et suivi de trajectoires aux intersections.</span>
+            </div>
+            <div class="panel" style="padding:14px 20px;">
+              <strong style="color:var(--accent-amber);">Conduite autonome &amp; trafic :</strong>
+              <span class="body-copy" style="font-size:15.5px;"> comptage en temps réel des véhicules, cyclistes et feux tricolores.</span>
+            </div>
+          </div>
+
+          <div class="panel anim-up d5" style="margin-top: 22px; border-left: 4px solid var(--accent-emerald);">
+            <div class="cite-note" style="color:var(--accent-emerald);margin-bottom:8px;">TRANSITION VERS LA SEGMENTATION</div>
+            <p style="font-family:var(--font-serif);font-size:23px;line-height:1.38;color:var(--text-ivory);font-style:italic;">
+              « Les bounding boxes nous indiquent où se trouve un objet, mais elles ne montrent pas sa forme exacte. Pour comprendre chaque pixel de l'image, nous avons besoin de la segmentation. »
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Passation : Étudiant 1 → Étudiant 2</span>
+        <span>08 / 16</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 09 — INTRODUCTION À LA SEGMENTATION D'IMAGES
+         ===================================================================== -->
+    <section class="slide" data-title="Introduction à la segmentation d'images" data-speaker="Étudiant 2">
+      <div class="slide-topbar anim-up d1">
+        <span>08 · SEGMENTATION D'IMAGES</span>
+        <span class="speaker-tag">ÉTUDIANT 2 · 09 / 16</span>
+      </div>
+
+      <div class="grid-asym-right">
+        <div>
+          <div class="wipe-container anim-scale d2">
+            <img src="../assets/street_scene.jpg" alt="Image originale" style="display:block;width:100%;height:auto;"/>
+            <div class="wipe-mask-layer">
+              <img src="../assets/street_panoptic.png" alt="Masque de segmentation" style="display:block;width:100%;height:auto;"/>
+            </div>
+            <div style="position:absolute;left:16px;bottom:16px;background:rgba(20,29,43,0.92);padding:8px 14px;border-radius:6px;border:1px solid var(--accent-emerald);font-family:var(--font-mono);font-size:14px;color:var(--accent-emerald);">
+              Transformation : Image brute → Masque pixel par pixel
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="kicker anim-right d1" style="color:var(--accent-emerald);">COMPRÉHENSION DENSE</div>
+          <h2 class="serif-title slide-h2 anim-right d2">Chaque pixel reçoit une information</h2>
+          <p class="lead-copy anim-right d3" style="margin-top: 18px;">
+            La segmentation attribue une étiquette à <strong>chaque pixel</strong> afin d'isoler des régions cohérentes et d'obtenir la frontière exacte des objets.
+          </p>
+
+          <div class="anim-right d4" style="margin-top: 22px; display:flex; flex-direction:column; gap:14px;">
+            <div class="panel" style="padding:16px 20px;">
+              <strong style="color:var(--text-ivory);">Formes irrégulières :</strong>
+              <span class="body-copy" style="font-size:15.5px;"> épouse la silhouette réelle d'un piéton, d'une tumeur ou d'une route sinueuse.</span>
+            </div>
+            <div class="panel" style="padding:16px 20px;">
+              <strong style="color:var(--text-ivory);">Chevauchement sans confusion :</strong>
+              <span class="body-copy" style="font-size:15.5px;"> deux objets dont les boîtes se recouvrent restent séparés au pixel près.</span>
+            </div>
+            <div class="panel" style="padding:16px 20px;">
+              <strong style="color:var(--text-ivory);">Mesure géométrique :</strong>
+              <span class="body-copy" style="font-size:15.5px;"> permet de calculer une surface exacte (imagerie médicale, robotique, conduite).</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>D'une boîte approximative à une cartographie au pixel près</span>
+        <span>09 / 16</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 10 — LES TROIS TYPES DE SEGMENTATION (COMPACT & DENSE)
+         ===================================================================== -->
+    <section class="slide" data-title="Les trois types de segmentation" data-speaker="Étudiant 2">
+      <div class="slide-topbar anim-up d1">
+        <span>09 · TAXONOMIE DE LA SEGMENTATION</span>
+        <span class="speaker-tag">ÉTUDIANT 2 · 10 / 16</span>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px;">
+        <div>
+          <div class="kicker anim-left d1" style="color:var(--accent-emerald);">SÉMANTIQUE · INSTANCE · PANOPTIQUE</div>
+          <h2 class="serif-title slide-h2 anim-left d1" style="font-size:46px;">Trois types de segmentation sur une même scène</h2>
+        </div>
+        <span class="cite-note anim-right d1">Cliquez sur une carte pour agrandir et voir les formules</span>
+      </div>
+
+      <div class="grid-3">
+        <!-- Semantic -->
+        <div class="panel clickable anim-up d2" data-detail="s10-sem">
+          <div style="margin-bottom:12px;">
+            <span class="pill" style="color:var(--accent-cyan);">1. Segmentation Sémantique</span>
+          </div>
+          <div class="media-frame">
+            <img src="../assets/street_semantic.png" alt="Segmentation sémantique" />
+          </div>
+          <p class="body-copy" style="margin-top:14px;font-size:15.5px;">
+            Classe chaque pixel par <strong>catégorie</strong>. Les 2 voitures partagent la même couleur bleue ; les 2 piétons la même couleur ambre.
+          </p>
+          <div class="spec-list">
+            <div class="spec-row"><span>Sépare les instances ?</span><span style="color:var(--accent-coral);">Non (fusionnées)</span></div>
+            <div class="spec-row"><span>Couvre le fond (Stuff) ?</span><span style="color:var(--accent-emerald);">Oui (route, ciel)</span></div>
+            <div class="spec-row"><span>Métrique type</span><span>mIoU / Dice</span></div>
+          </div>
+        </div>
+
+        <!-- Instance -->
+        <div class="panel clickable anim-up d3" data-detail="s10-inst">
+          <div style="margin-bottom:12px;">
+            <span class="pill" style="color:var(--accent-amber);">2. Segmentation par Instance</span>
+          </div>
+          <div class="media-frame">
+            <img src="../assets/street_instance.png" alt="Segmentation par instance" />
+          </div>
+          <p class="body-copy" style="margin-top:14px;font-size:15.5px;">
+            Distingue chaque <strong>objet individuel</strong> (<em>Voiture #1</em> vs <em>#2</em>, <em>Piéton #1</em> vs <em>#2</em>), permettant le comptage exact.
+          </p>
+          <div class="spec-list">
+            <div class="spec-row"><span>Sépare les instances ?</span><span style="color:var(--accent-emerald);">Oui (ID unique)</span></div>
+            <div class="spec-row"><span>Couvre le fond (Stuff) ?</span><span style="color:var(--accent-coral);">Non (ignoré)</span></div>
+            <div class="spec-row"><span>Métrique type</span><span>Mask AP (COCO)</span></div>
+          </div>
+        </div>
+
+        <!-- Panoptic -->
+        <div class="panel clickable anim-up d4" data-detail="s10-pan">
+          <div style="margin-bottom:12px;">
+            <span class="pill" style="color:var(--accent-emerald);">3. Segmentation Panoptique</span>
+          </div>
+          <div class="media-frame">
+            <img src="../assets/street_panoptic.png" alt="Segmentation panoptique" />
+          </div>
+          <p class="body-copy" style="margin-top:14px;font-size:15.5px;">
+            <strong>Unifie les deux</strong> (Kirillov et al., 2019) : sépare chaque objet dénombrable (<em>Things</em>) et étiquette l'environnement (<em>Stuff</em>).
+          </p>
+          <div class="spec-list">
+            <div class="spec-row"><span>Sépare les instances ?</span><span style="color:var(--accent-emerald);">Oui (Things)</span></div>
+            <div class="spec-row"><span>Couvre le fond (Stuff) ?</span><span style="color:var(--accent-emerald);">Oui (route, ciel)</span></div>
+            <div class="spec-row"><span>Métrique type</span><span>Panoptic Quality (PQ)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel anim-up d5" style="padding: 12px 22px; display:flex; justify-content:space-between; align-items:center;">
+        <span class="cite-note" style="color:var(--accent-emerald);">THINGS VS STUFF</span>
+        <span class="body-copy" style="font-size:15.5px;"><em>Things</em> = objets comptables (piétons, voitures) · <em>Stuff</em> = régions continues amorphes (route, trottoir, ciel, façades).</span>
+      </div>
+
+      <div class="slide-footer">
+        <span>Sémantique (classes) · Instance (individus) · Panoptique (Things + Stuff)</span>
+        <span>10 / 16</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 11 — TECHNIQUES TRADITIONNELLES DE SEGMENTATION (COMPACT & DENSE)
+         ===================================================================== -->
+    <section class="slide" data-title="Techniques traditionnelles" data-speaker="Étudiant 2">
+      <div class="slide-topbar anim-up d1">
+        <span>10 · MÉTHODES CLASSIQUES (PRÉ-DEEP LEARNING)</span>
+        <span class="speaker-tag">ÉTUDIANT 2 · 11 / 16</span>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px;">
+        <div>
+          <div class="kicker anim-left d1" style="color:var(--accent-amber);">ALGORITHMES MATHÉMATIQUES (CLIQUEZ POUR DÉTAILS)</div>
+          <h2 class="serif-title slide-h2 anim-left d2" style="font-size:46px;">Techniques traditionnelles de segmentation</h2>
+        </div>
+        <div class="anim-right d2" style="display:flex;align-items:center;gap:12px;">
+          <img src="../assets/trad_0_orig.png" alt="Microscopie cellulaire originale" style="width:70px;height:70px;border-radius:8px;border:1px solid var(--border-strong);"/>
+          <div class="cite-note">Entrée réelle :<br>Cellules en contraste de phase</div>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="panel clickable anim-up d2" data-detail="s11-otsu">
+          <div class="pill" style="margin-bottom:10px;">1. Seuillage (Otsu, 1979)</div>
+          <div class="media-frame"><img src="../assets/trad_1_otsu.png" alt="Résultat réel Otsu" /></div>
+          <p class="body-copy" style="font-size:14.5px;margin-top:12px;">Sépare objet/fond par seuil optimal d'intensité.</p>
+          <div class="spec-list">
+            <div class="spec-row"><span>Critère</span><span>max σ²_B(t)</span></div>
+            <div class="spec-row"><span>+ Atout</span><span style="color:var(--accent-emerald);">Très rapide (O(256))</span></div>
+            <div class="spec-row"><span>− Limite</span><span style="color:var(--accent-coral);">Éclairage variable</span></div>
+          </div>
+        </div>
+
+        <div class="panel clickable anim-up d3" data-detail="s11-canny">
+          <div class="pill" style="margin-bottom:10px;color:var(--accent-cyan);">2. Contours (Canny, 1986)</div>
+          <div class="media-frame"><img src="../assets/trad_2_canny.png" alt="Résultat réel Canny" /></div>
+          <p class="body-copy" style="font-size:14.5px;margin-top:12px;">Gaussien + Sobel + NMS + double seuil.</p>
+          <div class="spec-list">
+            <div class="spec-row"><span>Critère</span><span>Gradient ‖∇I‖</span></div>
+            <div class="spec-row"><span>+ Atout</span><span style="color:var(--accent-emerald);">Bords fins à 1 px</span></div>
+            <div class="spec-row"><span>− Limite</span><span style="color:var(--accent-coral);">Contours ouverts</span></div>
+          </div>
+        </div>
+
+        <div class="panel clickable anim-up d4" data-detail="s11-reg">
+          <div class="pill" style="margin-bottom:10px;color:var(--accent-amber);">3. Croissance de régions</div>
+          <div class="media-frame"><img src="../assets/trad_3_region.png" alt="Résultat réel Régions" /></div>
+          <p class="body-copy" style="font-size:14.5px;margin-top:12px;">Agrège les voisins similaires depuis des germes.</p>
+          <div class="spec-list">
+            <div class="spec-row"><span>Critère</span><span>|I(p) − μ| &lt; δ</span></div>
+            <div class="spec-row"><span>+ Atout</span><span style="color:var(--accent-emerald);">Zones connexes</span></div>
+            <div class="spec-row"><span>− Limite</span><span style="color:var(--accent-coral);">Choix des germes</span></div>
+          </div>
+        </div>
+
+        <div class="panel clickable anim-up d5" data-detail="s11-ws">
+          <div class="pill" style="margin-bottom:10px;color:var(--accent-violet);">4. Watershed (1991)</div>
+          <div class="media-frame"><img src="../assets/trad_4_watershed.png" alt="Résultat réel Watershed" /></div>
+          <p class="body-copy" style="font-size:14.5px;margin-top:12px;">Inondation topographique depuis des marqueurs.</p>
+          <div class="spec-list">
+            <div class="spec-row"><span>Critère</span><span>Bassins −dist(x)</span></div>
+            <div class="spec-row"><span>+ Atout</span><span style="color:var(--accent-emerald);">Sépare cellules collées</span></div>
+            <div class="spec-row"><span>− Limite</span><span style="color:var(--accent-coral);">Sur-segmentation</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel anim-up d6" style="padding: 12px 22px; display:flex; justify-content:space-between; align-items:center;">
+        <span class="cite-note" style="color:var(--accent-amber);">LIMITE COMMUNE</span>
+        <span class="body-copy" style="font-size:15px;">Ces méthodes exploitent uniquement l'intensité/gradient local (bas niveau), sans compréhension sémantique du contenu.</span>
+      </div>
+
+      <div class="slide-footer">
+        <span>Sorties algorithmiques authentiques exécutées en Python · Otsu (1979), Canny (1986), Vincent &amp; Soille (1991)</span>
+        <span>11 / 16</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 12 — DEEP LEARNING POUR LA SEGMENTATION
+         ===================================================================== -->
+    <section class="slide" data-title="Deep Learning pour la segmentation" data-speaker="Étudiant 2">
+      <div class="slide-topbar anim-up d1">
+        <span>11 · ARCHITECTURES PROFONDES</span>
+        <span class="speaker-tag">ÉTUDIANT 2 · 12 / 16</span>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px;">
+        <div>
+          <div class="kicker anim-left d1" style="color:var(--accent-cyan);">FCN · U-NET · DEEPLAB · MASK R-CNN (CLIQUEZ SUR UN BLOC)</div>
+          <h2 class="serif-title slide-h2 anim-left d2" style="font-size:46px;">Deep Learning pour la segmentation</h2>
+        </div>
+        <div class="cite-note anim-right d2" style="text-align:right;">
+          <strong>FCN</strong> (Long et al., 2015) : pas de couches denses · <strong>DeepLabv3+</strong> (Chen et al., 2018) : convolutions atroces
+        </div>
+      </div>
+
+      <div class="grid-2" style="gap: 26px;">
+        <!-- U-Net Clickable Diagram -->
+        <div class="panel anim-left d3">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span class="slide-h3" style="font-size:24px;">U-Net — Encodeur / Décodeur</span>
+            <span class="cite-note">Ronneberger et al., MICCAI 2015</span>
+          </div>
+          <svg viewBox="0 0 640 320" width="100%" height="auto">
+            <g class="clickable no-badge" data-detail="s12-enc" style="cursor:pointer;">
+              <rect x="28" y="34" width="38" height="190" rx="6" fill="#162131" stroke="#4ea8de" stroke-width="2"/>
+              <rect x="96" y="88" width="38" height="136" rx="6" fill="#162131" stroke="#4ea8de" stroke-width="2"/>
+              <rect x="164" y="142" width="38" height="96" rx="6" fill="#162131" stroke="#4ea8de" stroke-width="2"/>
+              <text x="115" y="286" text-anchor="middle" fill="#4ea8de" font-family="Inter,sans-serif" font-size="14" font-weight="600">Encodeur (cliquez)</text>
+            </g>
+            <g class="clickable no-badge" data-detail="s12-bot" style="cursor:pointer;">
+              <rect x="242" y="214" width="144" height="44" rx="8" fill="#1e1b4b" stroke="#9b87f5" stroke-width="2.5"/>
+              <text x="314" y="241" text-anchor="middle" fill="#e9d5ff" font-family="Inter,sans-serif" font-size="14" font-weight="700">Goulot (cliquez)</text>
+            </g>
+            <g class="clickable no-badge" data-detail="s12-dec" style="cursor:pointer;">
+              <rect x="426" y="142" width="38" height="96" rx="6" fill="#142d26" stroke="#38b28b" stroke-width="2"/>
+              <rect x="494" y="88" width="38" height="136" rx="6" fill="#142d26" stroke="#38b28b" stroke-width="2"/>
+              <rect x="562" y="34" width="38" height="190" rx="6" fill="#142d26" stroke="#38b28b" stroke-width="2"/>
+              <text x="515" y="286" text-anchor="middle" fill="#38b28b" font-family="Inter,sans-serif" font-size="14" font-weight="600">Décodeur (cliquez)</text>
+            </g>
+            <path d="M66,180 L96,180 M134,200 L164,200 M202,226 L242,236" stroke="#4ea8de" stroke-width="2" fill="none"/>
+            <path d="M386,236 L426,226 M464,200 L494,200 M532,180 L562,180" stroke="#38b28b" stroke-width="2" fill="none"/>
+            <g class="clickable no-badge" data-detail="s12-skip" style="cursor:pointer;">
+              <line class="unet-flow" x1="66" y1="68" x2="562" y2="68" stroke="#e59838" stroke-width="2.6"/>
+              <line class="unet-flow" x1="134" y1="118" x2="494" y2="118" stroke="#e59838" stroke-width="2.6"/>
+              <line class="unet-flow" x1="202" y1="168" x2="426" y2="168" stroke="#e59838" stroke-width="2.6"/>
+              <rect x="216" y="40" width="196" height="24" rx="5" fill="#141d2b" stroke="#e59838"/>
+              <text x="314" y="56" text-anchor="middle" fill="#e59838" font-family="JetBrains Mono" font-size="11.5" font-weight="700">Skip Connections (cliquez)</text>
+            </g>
+          </svg>
+          <p class="body-copy" style="font-size:15px;">
+            Les <strong>skip connections</strong> préservent les frontières haute résolution — référence absolue en imagerie biomédicale.
+          </p>
+        </div>
+
+        <!-- Mask R-CNN Clickable Diagram -->
+        <div class="panel anim-right d3">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span class="slide-h3" style="font-size:24px;">Mask R-CNN — Segmentation d'Instance</span>
+            <span class="cite-note">He et al., ICCV 2017</span>
+          </div>
+          <svg viewBox="0 0 640 320" width="100%" height="auto">
+            <rect x="18" y="120" width="104" height="64" rx="8" fill="#162131" stroke="#eae6df" stroke-width="1.8"/>
+            <text x="70" y="148" text-anchor="middle" fill="#f4f1ea" font-family="Inter" font-size="14" font-weight="700">Backbone</text>
+            <text x="70" y="168" text-anchor="middle" fill="#8b9bb0" font-family="JetBrains Mono" font-size="11">ResNet-FPN</text>
+
+            <line x1="122" y1="152" x2="156" y2="152" stroke="#8b9bb0" stroke-width="2"/>
+            <rect x="156" y="120" width="96" height="64" rx="8" fill="#162131" stroke="#e59838" stroke-width="2"/>
+            <text x="204" y="148" text-anchor="middle" fill="#e59838" font-family="Inter" font-size="14" font-weight="700">RPN</text>
+            <text x="204" y="168" text-anchor="middle" fill="#8b9bb0" font-family="JetBrains Mono" font-size="11">Propositions</text>
+
+            <line x1="252" y1="152" x2="286" y2="152" stroke="#8b9bb0" stroke-width="2"/>
+            <g class="clickable no-badge" data-detail="s12-roi" style="cursor:pointer;">
+              <rect x="286" y="110" width="118" height="84" rx="8" fill="#17283b" stroke="#4ea8de" stroke-width="2.5"/>
+              <text x="345" y="145" text-anchor="middle" fill="#4ea8de" font-family="Inter" font-size="15" font-weight="700">RoIAlign</text>
+              <text x="345" y="165" text-anchor="middle" fill="#cbd5e1" font-family="Inter" font-size="11">Bilinéaire exact</text>
+              <text x="345" y="182" text-anchor="middle" fill="#4ea8de" font-family="JetBrains Mono" font-size="10">(cliquez)</text>
+            </g>
+
+            <path d="M404,128 L456,60 M404,152 L456,152 M404,176 L456,244" stroke="#8b9bb0" stroke-width="2" fill="none"/>
+            <rect x="456" y="30" width="164" height="54" rx="8" fill="#162131" stroke="#9b87f5" stroke-width="2"/>
+            <text x="538" y="62" text-anchor="middle" fill="#9b87f5" font-family="Inter" font-size="14" font-weight="700">Branche Classe</text>
+            <rect x="456" y="124" width="164" height="54" rx="8" fill="#162131" stroke="#e59838" stroke-width="2"/>
+            <text x="538" y="156" text-anchor="middle" fill="#e59838" font-family="Inter" font-size="14" font-weight="700">Branche Boîte</text>
+            <g class="clickable no-badge" data-detail="s12-fcn" style="cursor:pointer;">
+              <rect x="456" y="216" width="164" height="64" rx="8" fill="#142d26" stroke="#38b28b" stroke-width="2.5"/>
+              <text x="538" y="244" text-anchor="middle" fill="#38b28b" font-family="Inter" font-size="14" font-weight="700">Branche Masque</text>
+              <text x="538" y="264" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono" font-size="11">FCN (cliquez)</text>
+            </g>
+          </svg>
+          <p class="body-copy" style="font-size:15px;">
+            Étend Faster R-CNN : <strong>RoIAlign</strong> corrige les arrondis de RoIPool et atteint <strong>35,7 mask AP</strong> sur MS COCO (ResNet-101-FPN).
+          </p>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Architecture FCN → U-Net (sémantique médicale) → Mask R-CNN (instance)</span>
+        <span>12 / 16</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 13 — SEGMENT ANYTHING : SAM ET SAM 2 (INTERACTIVE PROMPT SWITCHER)
+         ===================================================================== -->
+    <section class="slide" data-title="Segment Anything : SAM et SAM 2" data-speaker="Étudiant 2">
+      <div class="slide-topbar anim-up d1">
+        <span>12 · MODÈLES DE FONDATION</span>
+        <span class="speaker-tag">ÉTUDIANT 2 · 13 / 16</span>
+      </div>
+
+      <div class="grid-asym-right">
+        <div>
+          <div class="no-print" style="display:flex;gap:8px;margin-bottom:12px;">
+            <button class="btn-chip active" data-sam-mode="both">SAM 2 Multi-Prompts</button>
+            <button class="btn-chip" data-sam-mode="point">Prompt Point (Cycliste)</button>
+            <button class="btn-chip" data-sam-mode="box">Prompt Boîte (Voiture)</button>
+          </div>
+          <div class="media-frame anim-scale d2">
+            <img src="../assets/street_scene.jpg" alt="Démonstration interactive SAM" style="filter:grayscale(35%) brightness(0.86);" />
+            <svg class="overlay-svg" viewBox="0 0 1376 768">
+              <g id="sam-cyc-layer" style="transition: opacity 0.35s ease;">
+                <polygon fill="rgba(56,178,139,0.62)" stroke="#d1fae5" stroke-width="3"
+                  points="694,338 710,338 716,350 712,365 722,382 736,404 748,414 739,424 748,442 766,451 780,469 781,496 768,520 744,528 723,518 714,494 698,498 682,494 674,514 654,524 626,518 612,494 614,464 627,444 622,428 636,420 650,416 648,395 658,376 674,366 686,358"/>
+                <circle cx="698" cy="406" r="11" fill="#38b28b" stroke="#ffffff" stroke-width="3"/>
+              </g>
+              <g id="sam-car-layer" style="transition: opacity 0.35s ease;">
+                <polygon fill="rgba(78,168,222,0.58)" stroke="#e0f2fe" stroke-width="3"
+                  points="834,368 924,368 944,382 962,404 978,422 979,452 970,472 944,482 924,484 916,476 848,476 838,484 806,482 796,464 796,428 810,404 824,378"/>
+                <rect x="792" y="364" width="194" height="124" fill="none" stroke="#4ea8de" stroke-width="4"/>
+              </g>
+            </svg>
+          </div>
+          <div id="sam-live-caption" class="cite-note" style="margin-top:10px;color:var(--accent-cyan);">
+            SAM 2 (Streaming Memory) : suivi temporel simultané multi-objets en vidéo
+          </div>
+        </div>
+
+        <div>
+          <div class="kicker anim-right d1" style="color:var(--accent-cyan);">META AI · ZERO-SHOT SEGMENTATION</div>
+          <h2 class="serif-title slide-h2 anim-right d2">Segment Anything :<br>SAM et SAM 2</h2>
+
+          <div class="anim-right d3" style="margin-top: 18px; display:flex; flex-direction:column; gap:14px;">
+            <div class="panel" style="padding:16px 20px;">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;">
+                <strong style="font-size:19px;color:var(--text-ivory);">SAM (2023) — Par Prompt</strong>
+                <span class="cite-note" style="white-space:nowrap;">Kirillov et al., ICCV 2023</span>
+              </div>
+              <p class="body-copy" style="font-size:15px;margin-top:6px;">
+                Entraîné sur <strong>SA-1B</strong> (&gt; 1 milliard de masques sur 11 M d'images). Segmente tout objet en <em>zero-shot</em> depuis un clic, une boîte ou un masque.
+              </p>
+            </div>
+
+            <div class="panel" style="padding:16px 20px; border-color:var(--accent-emerald);">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;">
+                <strong style="font-size:19px;color:var(--accent-emerald);">SAM 2 (2024) — Vidéo en Flux</strong>
+                <span class="cite-note" style="white-space:nowrap;">Ravi et al., 2024</span>
+              </div>
+              <p class="body-copy" style="font-size:15px;margin-top:6px;">
+                Ajoute une <strong>mémoire en flux (<em>streaming memory</em>)</strong> pour suivre les objets à travers le temps malgré les occlusions : <strong>~6× plus rapide</strong> sur image et <strong>3× moins d'interactions</strong> en vidéo.
+              </p>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div class="panel" style="padding:12px 16px;">
+                <div class="cite-note" style="color:var(--accent-emerald);">AVANTAGES</div>
+                <div class="body-copy" style="font-size:14px;margin-top:4px;">Généralisation zero-shot ; accélère l'annotation massive.</div>
+              </div>
+              <div class="panel" style="padding:12px 16px;">
+                <div class="cite-note" style="color:var(--accent-coral);">LIMITES</div>
+                <div class="body-copy" style="font-size:14px;margin-top:4px;">Agnostique aux classes métier ; encodeur ViT lourd.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Encodeur d'image ViT + Encodeur de Prompts + Mémoire temporelle (SAM 2)</span>
+        <span>13 / 16</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 14 — MÉTRIQUES D'ÉVALUATION (LIVE INTERACTIVE IOU SIMULATOR + SVG PR)
+         ===================================================================== -->
+    <section class="slide" data-title="Métriques d'évaluation" data-speaker="Étudiant 2">
+      <div class="slide-topbar anim-up d1">
+        <span>13 · VALIDATION SCIENTIFIQUE</span>
+        <span class="speaker-tag">ÉTUDIANT 2 · 14 / 16</span>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px;">
+        <div>
+          <div class="kicker anim-left d1" style="color:var(--accent-amber);">DÉTECTION VS SEGMENTATION</div>
+          <h2 class="serif-title slide-h2 anim-left d2" style="font-size:46px;">Comment évaluer nos modèles ?</h2>
+        </div>
+        <span class="cite-note no-print">Déplacez le curseur IoU pour simuler en direct</span>
+      </div>
+
+      <div class="grid-2" style="gap: 24px; align-items: stretch;">
+        <!-- Left: Live IoU Simulator + Exact Formulas -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="panel anim-left d2" style="padding:16px 20px;">
+            <div style="display:grid; grid-template-columns: 0.92fr 1.08fr; gap:18px; align-items:center;">
+              <svg viewBox="0 0 250 180" width="100%" height="auto">
+                <rect x="30" y="30" width="110" height="110" rx="4" fill="rgba(78,168,222,0.22)" stroke="#4ea8de" stroke-width="2.5"/>
+                <text x="30" y="20" fill="#4ea8de" font-family="JetBrains Mono" font-size="11.5" font-weight="700">Vérité Terrain A</text>
+                <rect id="iou-pred-rect" x="64" y="42" width="110" height="110" rx="4" fill="rgba(229,152,56,0.22)" stroke="#e59838" stroke-width="2.5"/>
+                <rect id="iou-inter-rect" x="64" y="42" width="76" height="98" fill="rgba(56,178,139,0.52)" stroke="#38b28b" stroke-width="2"/>
+                <text x="150" y="170" fill="#e59838" font-family="JetBrains Mono" font-size="11.5" font-weight="700">Prédiction B</text>
+              </svg>
+              <div>
+                <div class="slide-h3" style="font-size:21px;margin-bottom:6px;">Simulateur IoU &amp; Dice</div>
+                <div style="display:flex;gap:16px;font-family:var(--font-mono);font-size:18px;margin-bottom:6px;">
+                  <span>IoU = <strong id="iou-live-val" style="color:var(--accent-emerald);">0.45</strong></span>
+                  <span>Dice = <strong id="dice-live-val" style="color:var(--accent-cyan);">0.62</strong></span>
+                </div>
+                <div id="iou-verdict" class="cite-note" style="margin-bottom:8px;font-weight:700;"></div>
+                <input id="iou-slider" class="no-print" type="range" min="0" max="115" value="34" style="width:100%;accent-color:var(--accent-cyan);cursor:pointer;" />
+                <div class="no-print" style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+                  <button class="btn-chip" data-iou-preset="0" style="padding:4px 8px;font-size:11px;">1.00</button>
+                  <button class="btn-chip" data-iou-preset="16" style="padding:4px 8px;font-size:11px;">0.72</button>
+                  <button class="btn-chip" data-iou-preset="30" style="padding:4px 8px;font-size:11px;">0.50</button>
+                  <button class="btn-chip" data-iou-preset="65" style="padding:4px 8px;font-size:11px;">0.21</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel anim-left d3" style="padding:16px 20px; display:flex; flex-direction:column; gap:10px;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div>
+                <div class="cite-note" style="color:var(--accent-cyan);">IOU &amp; DICE</div>
+                <div class="formula-box" style="font-size:13.5px;margin-top:4px;">IoU = |A ∩ B| / |A ∪ B|<br>Dice = 2|A ∩ B| / (|A| + |B|)</div>
+              </div>
+              <div>
+                <div class="cite-note" style="color:var(--accent-amber);">PRÉCISION, RAPPEL &amp; F1</div>
+                <div class="formula-box" style="font-size:13.5px;margin-top:4px;">Prec = TP/(TP+FP) · Rec = TP/(TP+FN)<br>F1 = 2·P·R / (P + R)</div>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:1.25fr 0.75fr; gap:12px;">
+              <div>
+                <div class="cite-note" style="color:var(--accent-emerald);">MEAN AVERAGE PRECISION (mAP)</div>
+                <div class="formula-box" style="font-size:13.5px;margin-top:4px;">mAP = (1/N) Σ AP_c ,  AP = ∫₀¹ p(r) dr</div>
+              </div>
+              <div>
+                <div class="cite-note" style="color:var(--accent-violet);">VITESSE TEMPS RÉEL</div>
+                <div class="formula-box" style="font-size:13.5px;margin-top:4px;">FPS = 1 / T_inf(s)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Inline Vector PGFPlots PR Curve + Detection vs Segmentation Table -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="panel anim-right d2" style="padding:14px 18px;">
+            <svg viewBox="0 0 620 270" width="100%" height="auto">
+              <text x="320" y="20" text-anchor="middle" fill="var(--text-ivory)" font-family="Georgia,serif" font-size="16" font-weight="700">Courbe Précision–Rappel (AP = Aire sous la courbe)</text>
+              <g stroke="var(--border-subtle)" stroke-dasharray="3 4" stroke-width="1">
+                <line x1="70" y1="45" x2="580" y2="45"/><line x1="70" y1="90" x2="580" y2="90"/>
+                <line x1="70" y1="135" x2="580" y2="135"/><line x1="70" y1="180" x2="580" y2="180"/>
+                <line x1="172" y1="40" x2="172" y2="225"/><line x1="274" y1="40" x2="274" y2="225"/>
+                <line x1="376" y1="40" x2="376" y2="225"/><line x1="478" y1="40" x2="478" y2="225"/>
+              </g>
+              <polyline points="70,40 70,225 585,225" fill="none" stroke="var(--border-strong)" stroke-width="1.6"/>
+              <polygon points="70,225 70,45 146,49 223,54 300,58 376,67 437,81 488,106 529,144 559,182 580,207 580,225" fill="rgba(78,168,222,0.18)"/>
+              <polyline points="70,45 146,49 223,54 300,58 376,67 437,81 488,106 529,144 559,182 580,207" fill="none" stroke="#4ea8de" stroke-width="2.5"/>
+              <text x="275" y="155" text-anchor="middle" fill="#4ea8de" font-family="JetBrains Mono" font-size="13" font-weight="700">AP = ∫₀¹ p(r) dr</text>
+              <text x="62" y="50" text-anchor="end" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="11">1.0</text>
+              <text x="62" y="139" text-anchor="end" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="11">0.5</text>
+              <text x="62" y="226" text-anchor="end" fill="var(--text-muted)" font-family="JetBrains Mono" font-size="11">0.0</text>
+              <text x="325" y="255" text-anchor="middle" fill="var(--text-silver)" font-family="Inter" font-size="12">Rappel (Recall)</text>
+            </svg>
+          </div>
+
+          <div class="panel anim-right d4" style="padding:14px 20px;">
+            <table class="acad-table">
+              <thead>
+                <tr><th>Tâche</th><th>Métriques principales</th><th>Usage clé</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong style="color:var(--accent-amber);">Détection</strong></td>
+                  <td><code>mAP@0.5</code>, <code>AP[.5:.95]</code>, <code>FPS</code></td>
+                  <td>Qualité boîtes + vitesse</td>
+                </tr>
+                <tr>
+                  <td><strong style="color:var(--accent-emerald);">Segmentation</strong></td>
+                  <td><code>mIoU</code>, <code>Dice</code>, <code>Mask AP</code>, <code>PQ</code></td>
+                  <td>Contours pixels + surfaces</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Relation exacte : Dice = 2·IoU / (1 + IoU) · Toujours préciser dataset et seuil d'IoU</span>
+        <span>14 / 16</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 15 — APPLICATIONS ET DÉFIS RÉELS
+         ===================================================================== -->
+    <section class="slide" data-title="Applications et défis réels" data-speaker="Étudiant 2">
+      <div class="slide-topbar anim-up d1">
+        <span>14 · IMPACT INDUSTRIEL &amp; DÉFIS SCIENTIFIQUES</span>
+        <span class="speaker-tag">ÉTUDIANT 2 · 15 / 16</span>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <h2 class="serif-title slide-h2 anim-up d1" style="font-size:46px;">Applications concrètes et défis ouverts</h2>
+      </div>
+
+      <div class="grid-2" style="gap: 30px; align-items: stretch;">
+        <div class="panel anim-left d2" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="kicker" style="color:var(--accent-emerald);margin-bottom:4px;">APPLICATIONS CONCRÈTES</div>
+          <div class="clickable" data-detail="s15-mri" style="display:grid; grid-template-columns: 175px 1fr; gap:16px; align-items:center; padding:12px; border:1px solid var(--border-subtle); border-radius:10px; background:var(--bg-surface-alt);">
+            <div class="media-frame" style="border-radius:8px;">
+              <img src="../assets/brain_mri_segmented.png" alt="IRM cérébrale avec lésion segmentée" />
+            </div>
+            <div>
+              <div style="font-family:var(--font-serif);font-size:21px;color:var(--text-ivory);">Imagerie médicale (IRM)</div>
+              <p class="body-copy" style="font-size:14.5px;margin-top:4px;">Délimitation précise des tumeurs et organes (U-Net) pour la volumétrie et la radiothérapie.</p>
+            </div>
+          </div>
+
+          <div style="padding:12px 16px;background:var(--bg-surface-alt);border-radius:8px;border:1px solid var(--border-subtle);">
+            <strong style="color:var(--accent-cyan);">Véhicules autonomes :</strong> <span class="body-copy" style="font-size:15px;">détection piétons/panneaux + segmentation de la chaussée praticable.</span>
+          </div>
+          <div style="padding:12px 16px;background:var(--bg-surface-alt);border-radius:8px;border:1px solid var(--border-subtle);">
+            <strong style="color:var(--accent-amber);">Robotique :</strong> <span class="body-copy" style="font-size:15px;">saisie d'objets en environnement encombré par segmentation d'instance.</span>
+          </div>
+          <div style="padding:12px 16px;background:var(--bg-surface-alt);border-radius:8px;border:1px solid var(--border-subtle);">
+            <strong style="color:var(--accent-emerald);">Agriculture &amp; Industrie :</strong> <span class="body-copy" style="font-size:15px;">ciblage de mauvaises herbes par drone et contrôle qualité micro-défauts.</span>
+          </div>
+        </div>
+
+        <div class="panel anim-right d3" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="kicker" style="color:var(--accent-coral);margin-bottom:4px;">DÉFIS &amp; LIMITES ACTUELLES</div>
+          <div style="padding:14px 16px;background:var(--bg-surface-alt);border-radius:8px;border-left:3px solid var(--accent-coral);">
+            <strong>Occlusions partielles &amp; arrière-plans complexes</strong>
+            <div class="body-copy" style="font-size:14.5px;margin-top:3px;">Un piéton caché derrière un véhicule ou dans une foule reste difficile à séparer.</div>
+          </div>
+          <div style="padding:14px 16px;background:var(--bg-surface-alt);border-radius:8px;border:1px solid var(--border-subtle);">
+            <strong>Faible luminosité, météo &amp; petits objets</strong>
+            <div class="body-copy" style="font-size:14.5px;margin-top:3px;">Pluie, nuit et cibles de quelques pixels réduisent le contraste et l'AP<sub>S</sub>.</div>
+          </div>
+          <div style="padding:14px 16px;background:var(--bg-surface-alt);border-radius:8px;border:1px solid var(--border-subtle);">
+            <strong>Coût de calcul &amp; contrainte temps réel embarquée</strong>
+            <div class="body-copy" style="font-size:14.5px;margin-top:3px;">Les Transformers lourds exigent compression, quantification ou GPU dédié.</div>
+          </div>
+          <div style="padding:14px 16px;background:var(--bg-surface-alt);border-radius:8px;border:1px solid var(--border-subtle);">
+            <strong>Coût d'annotation, biais &amp; généralisation</strong>
+            <div class="body-copy" style="font-size:14.5px;margin-top:3px;">Annoter au pixel près est long ; un changement de domaine (autre hôpital/ville) dégrade le modèle.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Vers des modèles plus frugaux, explicables et robustes hors-distribution</span>
+        <span>15 / 16</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 16 — CONCLUSION ET QUESTIONS (4-QUADRANT FINALE, CLICKABLE)
+         ===================================================================== -->
+    <section class="slide" data-title="Conclusion et Questions" data-speaker="Étudiant 2">
+      <div class="slide-topbar anim-up d1">
+        <span>15 · SYNTHÈSE FINALE</span>
+        <span class="speaker-tag">CONCLUSION · 16 / 16</span>
+      </div>
+
+      <div style="text-align:center;">
+        <h2 class="serif-title slide-h2 anim-up d1" style="font-size:46px;">Vision par ordinateur — Les 4 piliers</h2>
+      </div>
+
+      <div class="medallion-stage">
+        <div class="callout-left">
+          <div class="panel clickable anim-left d2" data-detail="s16-p1" style="text-align:right;padding:18px 22px;">
+            <div class="slide-h3" style="font-size:25px;">01 · Pixels &amp; Matrices</div>
+            <p class="body-copy" style="margin-top:6px;font-size:15.5px;">
+              Tenseur <code>H × W × 3</code> RVB transformé en caractéristiques visuelles.
+            </p>
+          </div>
+          <div class="panel clickable anim-left d4" data-detail="s16-p2" style="text-align:right;padding:18px 22px;">
+            <div class="slide-h3" style="font-size:25px;">02 · Détection d'Objets</div>
+            <p class="body-copy" style="margin-top:6px;font-size:15.5px;">
+              Boîtes et classes (Faster R-CNN, YOLO, SSD, DETR) filtrées par NMS.
+            </p>
+          </div>
+        </div>
+
+        <div class="medallion-dial">
+          <div class="quad-wedge quad-tl" data-detail="s16-p1">
+            <span style="font-family:var(--font-mono);font-size:13px;opacity:0.7;margin-bottom:3px;">01</span>
+            <span style="font-family:var(--font-serif);font-size:21px;font-weight:700;">RVB</span>
+          </div>
+          <div class="quad-wedge quad-tr" data-detail="s16-p3">
+            <span style="font-family:var(--font-mono);font-size:13px;opacity:0.7;margin-bottom:3px;">03</span>
+            <span style="font-family:var(--font-serif);font-size:21px;font-weight:700;">MASQUE</span>
+          </div>
+          <div class="quad-wedge quad-bl" data-detail="s16-p2">
+            <span style="font-family:var(--font-mono);font-size:13px;opacity:0.7;margin-bottom:3px;">02</span>
+            <span style="font-family:var(--font-serif);font-size:21px;font-weight:700;">BOÎTE</span>
+          </div>
+          <div class="quad-wedge quad-br" data-detail="s16-p4">
+            <span style="font-family:var(--font-mono);font-size:13px;opacity:0.7;margin-bottom:3px;">04</span>
+            <span style="font-family:var(--font-serif);font-size:21px;font-weight:700;">IoU / mAP</span>
+          </div>
+          <div class="medallion-center">
+            <img src="../assets/camera_lens_cutout.png" alt="Symbole objectif" style="width:86%;height:86%;object-fit:contain;" />
+          </div>
+        </div>
+
+        <div class="callout-right">
+          <div class="panel clickable anim-right d3" data-detail="s16-p3" style="text-align:left;padding:18px 22px;">
+            <div class="slide-h3" style="font-size:25px;">03 · Segmentation</div>
+            <p class="body-copy" style="margin-top:6px;font-size:15.5px;">
+              Des méthodes classiques à U-Net, Mask R-CNN et SAM 2 pixel par pixel.
+            </p>
+          </div>
+          <div class="panel clickable anim-right d5" data-detail="s16-p4" style="text-align:left;padding:18px 22px;">
+            <div class="slide-h3" style="font-size:25px;">04 · Évaluation &amp; Impact</div>
+            <p class="body-copy" style="margin-top:6px;font-size:15.5px;">
+              IoU, Précision, Rappel, mAP et Dice pour valider les applications réelles.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;" class="anim-up d6">
+        <div class="serif-title" style="font-size: 46px; color: var(--text-ivory);">Merci pour votre attention — Des questions ?</div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Vision par ordinateur : Détection et Segmentation</span>
+        <span>16 / 16</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 17 (ANNEXE) — BIBLIOGRAPHIE SCIENTIFIQUE
+         ===================================================================== -->
+    <section class="slide" data-title="Annexe : Bibliographie scientifique" data-speaker="Annexe">
+      <div class="slide-topbar anim-up d1">
+        <span>ANNEXE · SOURCES SCIENTIFIQUES VÉRIFIÉES</span>
+        <span class="speaker-tag">BIBLIOGRAPHIE</span>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <h2 class="serif-title slide-h2 anim-up d1" style="font-size:42px;">Références bibliographiques principales</h2>
+      </div>
+
+      <div class="grid-2" style="gap: 26px; align-items: start; font-size: 13.8px; line-height: 1.46; color: var(--text-silver);">
+        <div class="panel anim-left d2" style="padding: 18px 22px;">
+          <div class="kicker" style="margin-bottom:8px;">MÉTHODES CLASSIQUES &amp; DÉTECTION</div>
+          <ol style="padding-left:18px; display:flex; flex-direction:column; gap:7px;">
+            <li><strong>Otsu, N. (1979).</strong> A Threshold Selection Method from Gray-Level Histograms. <em>IEEE Trans. SMC</em>, 9(1), 62–66.</li>
+            <li><strong>Canny, J. (1986).</strong> A Computational Approach to Edge Detection. <em>IEEE TPAMI</em>, PAMI-8(6), 679–698.</li>
+            <li><strong>Vincent, L., &amp; Soille, P. (1991).</strong> Watersheds in Digital Spaces. <em>IEEE TPAMI</em>, 13(6), 583–598.</li>
+            <li><strong>Girshick, R., et al. (2014).</strong> Rich feature hierarchies for accurate object detection (R-CNN). <em>CVPR</em>. arXiv:1311.2524.</li>
+            <li><strong>Girshick, R. (2015).</strong> Fast R-CNN. <em>ICCV</em>. arXiv:1504.08083.</li>
+            <li><strong>Ren, S., He, K., Girshick, R., &amp; Sun, J. (2015).</strong> Faster R-CNN. <em>NIPS</em>. arXiv:1506.01497 · DOI: 10.48550/arXiv.1506.01497.</li>
+            <li><strong>Redmon, J., et al. (2016).</strong> You Only Look Once (YOLO). <em>CVPR</em>. arXiv:1506.02640.</li>
+            <li><strong>Liu, W., et al. (2016).</strong> SSD: Single Shot MultiBox Detector. <em>ECCV</em>. arXiv:1512.02325.</li>
+            <li><strong>Redmon, J., &amp; Farhadi, A. (2018).</strong> YOLOv3: An Incremental Improvement. arXiv:1804.02767.</li>
+            <li><strong>Carion, N., et al. (2020).</strong> End-to-End Object Detection with Transformers (DETR). <em>ECCV</em>. arXiv:2005.12872.</li>
+          </ol>
+        </div>
+
+        <div class="panel anim-right d3" style="padding: 18px 22px;">
+          <div class="kicker" style="color:var(--accent-emerald);margin-bottom:8px;">SEGMENTATION &amp; MODÈLES DE FONDATION</div>
+          <ol start="11" style="padding-left:22px; display:flex; flex-direction:column; gap:7px;">
+            <li><strong>Long, J., Shelhamer, E., &amp; Darrell, T. (2015).</strong> Fully Convolutional Networks for Semantic Segmentation. <em>CVPR</em>. arXiv:1411.4038.</li>
+            <li><strong>Ronneberger, O., Fischer, P., &amp; Brox, T. (2015).</strong> U-Net: Convolutional Networks for Biomedical Image Segmentation. <em>MICCAI</em>. arXiv:1505.04597.</li>
+            <li><strong>He, K., Gkioxari, G., Dollár, P., &amp; Girshick, R. (2017).</strong> Mask R-CNN. <em>ICCV</em>. arXiv:1703.06870.</li>
+            <li><strong>Chen, L.-C., et al. (2017).</strong> DeepLab: Atrous Convolution and Fully Connected CRFs. <em>IEEE TPAMI</em>, 40(4).</li>
+            <li><strong>Chen, L.-C., et al. (2018).</strong> DeepLabv3+. <em>ECCV</em>. DOI: 10.1007/978-3-030-01234-2_49.</li>
+            <li><strong>Kirillov, A., et al. (2019).</strong> Panoptic Segmentation. <em>CVPR</em>. arXiv:1801.00868.</li>
+            <li><strong>Dosovitskiy, A., et al. (2021).</strong> Vision Transformer (ViT). <em>ICLR</em>. arXiv:2010.11929.</li>
+            <li><strong>Kirillov, A., et al. (2023).</strong> Segment Anything (SAM). <em>ICCV</em>. arXiv:2304.02643.</li>
+            <li><strong>Ravi, N., et al. (2024).</strong> SAM 2: Segment Anything in Images and Videos. arXiv:2408.00714.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Toutes les citations, métriques et formules proviennent des publications scientifiques primaires ci-dessus.</span>
+        <span>ANNEXE</span>
+      </div>
+    </section>
+
+    <div id="progress-bar"></div>
+  </div>
+</div>
+
+<!-- Detail Inspector Modal -->
+<div id="detail-modal"><div class="modal-card" id="modal-body"></div></div>
+
+<!-- Presenter Controls HUD -->
+<div id="hud-controls">
+  <button class="hud-btn" id="btn-prev" title="Précédent (←)">◀</button>
+  <span id="hud-counter" style="font-family:var(--font-mono);font-size:12.5px;color:var(--text-ivory);padding:0 5px;">01 / 17</span>
+  <button class="hud-btn" id="btn-next" title="Suivant (→)">▶</button>
+  <button class="hud-btn" id="btn-replay" title="Rejouer animations (R)">↻</button>
+  <button class="hud-btn" id="btn-notes" title="Notes orateur (N)">Notes</button>
+  <button class="hud-btn" id="btn-grid" title="Vue grille (G)">Grille</button>
+  <button class="hud-btn" id="btn-theme" title="Changer de thème">Papier</button>
+  <button class="hud-btn" id="btn-timer" title="Chronomètre"><span id="hud-timer">00:00</span></button>
+  <button class="hud-btn" id="btn-fs" title="Plein écran (F)">⛶</button>
+</div>
+
+<div id="notes-drawer"><div id="notes-body"></div></div>
+
+<div id="grid-overlay">
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <h2 class="serif-title" style="font-size:34px;">Plan des 16 diapositives + Annexe</h2>
+    <button class="hud-btn" id="btn-close-grid" style="border:1px solid var(--border-subtle);padding:8px 18px;">Fermer (Échap)</button>
+  </div>
+  <div class="grid-thumbs" id="grid-thumbs"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
